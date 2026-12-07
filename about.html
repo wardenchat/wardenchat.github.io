@@ -80,22 +80,21 @@
       display: inline-block; margin-top: 12px; padding: 11px 19px; border-radius: 999px;
       color: #171326; background: linear-gradient(120deg, #c8b5ff, var(--accent));
       font-size: 14px; font-weight: 800;
-    }
-
-      .footer-inner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+    
+      footer {
+        width: 100%;
         text-align: center;
-        gap: 12px;
       }
       
-      .footer-links {
+      .footer-inner {
+        width: 100%;
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 20px;
+        text-align: center;
+        box-sizing: border-box;
+        padding: 20px 16px;
+        margin: 0 auto;
       }
   </style>
 </head>
@@ -202,20 +201,16 @@
     </div>
   </main>
 
-
-<footer>
-  <div class="wrap footer-inner">
-    <div>© <span id="year"></span> Warden Chat · Built independently by GlazeDonut.</div>
-    <div class="footer-links">
-      <a href="about.html">About Me</a>
-      <a href="https://github.com/WardenChat" target="_blank" rel="noopener">GitHub</a>
-    </div>
+  <footer>
+  <div class="footer-inner">
+    © <span id="year"></span> Warden Chat · Built independently by GlazeDonut.
   </div>
 </footer>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+
 
 </body>
 </html>
