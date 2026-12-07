@@ -2,177 +2,804 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Warden Chat</title>
-    <meta name="description" content="Warden Chat — Your streaming community, unified.">
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #100E1B;
-            color: #F4F0FF;
-        }
+<title>Warden Chat | Your Streams. One Place.</title>
 
-        header {
-            padding: 24px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #302943;
-        }
+<meta name="description" content="Warden Chat is a desktop streaming hub designed to bring your streaming communities together.">
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #A58AE8;
-        }
+<meta name="theme-color" content="#100E1B">
 
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 60px 20px;
-        }
+<style>
+:root {
+    --bg: #100E1B;
+    --surface: #171326;
+    --card: #1C1830;
+    --border: #302943;
+    --accent: #A58AE8;
+    --pink: #F472B6;
+    --text: #F4F0FF;
+    --muted: #A9A0BC;
+}
 
-        .hero h1 {
-            font-size: clamp(42px, 7vw, 76px);
-            margin: 0 0 20px;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        .hero h1 span {
-            color: #A58AE8;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .hero p {
-            max-width: 650px;
-            color: #B9B1CC;
-            font-size: 18px;
-            line-height: 1.7;
-        }
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
 
-        .platforms {
-            margin-top: 28px;
-            color: #D2C8E8;
-            letter-spacing: 2px;
-            font-size: 13px;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        .button {
-            margin-top: 35px;
-            padding: 15px 30px;
-            border-radius: 9px;
-            background: #A58AE8;
-            color: #100E1B;
-            font-weight: bold;
-            text-decoration: none;
-        }
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
 
-        .features {
-            padding: 65px 8%;
-            background: #171326;
-            text-align: center;
-        }
+/* NAVIGATION */
 
-        .features h2 {
-            font-size: 32px;
-        }
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(16, 14, 27, .92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
 
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 35px;
-        }
+.nav-inner {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .feature {
-            padding: 25px;
-            background: #1C1830;
-            border: 1px solid #302943;
-            border-radius: 12px;
-            text-align: left;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-        .feature h3 {
-            color: #A58AE8;
-        }
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: #100E1B;
+    font-weight: 900;
+    font-size: 23px;
+    background: linear-gradient(135deg, #C7B3FF, #8965D4);
+    box-shadow: 0 0 25px #A58AE844;
+}
 
-        .feature p {
-            color: #B9B1CC;
-            line-height: 1.6;
-        }
+.brand span {
+    color: var(--accent);
+}
 
-        footer {
-            padding: 30px;
-            text-align: center;
-            color: #8E849F;
-            font-size: 13px;
-        }
-    </style>
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 125px 0 110px;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 450px;
+    left: 50%;
+    top: -220px;
+    transform: translateX(-50%);
+    background: #8057D5;
+    filter: blur(150px);
+    opacity: .19;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    border: 1px solid #A58AE855;
+    border-radius: 50px;
+    color: #C9B8F5;
+    background: #A58AE812;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #A58AE8;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #A58AE8;
+}
+
+.hero h1 {
+    margin-top: 30px;
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+}
+
+.gradient {
+    background: linear-gradient(100deg, #D0C0FF, #A58AE8, #F472B6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: 25px auto 0;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.button-primary {
+    color: #100E1B;
+    background: linear-gradient(135deg, #C8B5FF, #9879DF);
+    box-shadow: 0 5px 30px #A58AE833;
+}
+
+.button-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px #A58AE855;
+}
+
+.button-secondary {
+    border: 1px solid var(--border);
+    background: #FFFFFF08;
+    color: var(--text);
+}
+
+.button-secondary:hover {
+    border-color: var(--accent);
+}
+
+.platform-list {
+    margin-top: 55px;
+    color: #8F85A6;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* PRODUCT PREVIEW */
+
+.preview-section {
+    padding: 0 0 100px;
+}
+
+.preview {
+    max-width: 950px;
+    margin: auto;
+    padding: 9px;
+    border-radius: 17px;
+    border: 1px solid #A58AE855;
+    background: linear-gradient(135deg, #A58AE833, #F472B622, #302943);
+    box-shadow: 0 20px 90px #00000066;
+}
+
+.preview-inner {
+    min-height: 360px;
+    border-radius: 10px;
+    background: #171326;
+    overflow: hidden;
+}
+
+.preview-bar {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 16px;
+    background: #100E1B;
+    border-bottom: 1px solid var(--border);
+}
+
+.window-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #514663;
+}
+
+.preview-title {
+    margin-left: 10px;
+    color: #A99EBC;
+    font-size: 11px;
+}
+
+.preview-body {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    min-height: 315px;
+}
+
+.preview-sidebar {
+    padding: 17px 12px;
+    background: #141120;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 13px;
+    border-radius: 9px;
+    color: #BCA8EE;
+    background: #A58AE81A;
+    font-size: 13px;
+}
+
+.preview-main {
+    padding: 20px;
+}
+
+.preview-heading {
+    color: #E7DFFF;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.preview-tile {
+    min-height: 105px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #1C1830;
+}
+
+.preview-tile strong {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.preview-tile span {
+    color: #807690;
+    font-size: 11px;
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+}
+
+.section-heading p {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+.features-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--card);
+    transition: .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #A58AE888;
+}
+
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: var(--accent);
+    background: #A58AE81A;
+    font-size: 20px;
+}
+
+.feature-card h3 {
+    margin-top: 19px;
+    font-size: 18px;
+}
+
+.feature-card p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* PLATFORMS */
+
+.platform-section {
+    background: var(--bg);
+}
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.platform-card {
+    padding: 25px 15px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.platform-card strong {
+    display: block;
+    font-size: 15px;
+}
+
+.platform-card span {
+    display: block;
+    margin-top: 7px;
+    color: #8F85A6;
+    font-size: 11px;
+}
+
+/* DEVELOPMENT */
+
+.development {
+    padding: 75px 25px;
+    text-align: center;
+    border: 1px solid #A58AE833;
+    border-radius: 17px;
+    background: linear-gradient(130deg, #201936, #171326);
+}
+
+.development h2 {
+    font-size: 32px;
+}
+
+.development p {
+    max-width: 600px;
+    margin: 15px auto 0;
+    color: var(--muted);
+}
+
+.development .button {
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 90px;
+    padding: 35px 0;
+    border-top: 1px solid var(--border);
+    color: #827890;
+    font-size: 12px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+footer strong {
+    color: #B9A6E9;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    .nav-links {
+        gap: 13px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 90px 0 75px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .platform-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .preview-body {
+        grid-template-columns: 45px 1fr;
+    }
+
+    .preview-sidebar {
+        padding: 12px 6px;
+    }
+
+    .preview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-tile {
+        min-height: 75px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<header>
-    <div class="logo">WARDEN CHAT</div>
-</header>
+<nav>
+    <div class="container nav-inner">
+        <a class="brand" href="#">
+            <div class="brand-mark">W</div>
+            WARDEN<span>CHAT</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#platforms">Platforms</a>
+            <a href="#about">About</a>
+        </div>
+    </div>
+</nav>
+
+<main>
 
 <section class="hero">
-    <h1>Your streams.<br><span>One place.</span></h1>
+    <div class="container hero-content">
 
-    <p>
-        Warden Chat brings your streaming communities together
-        in one desktop experience. Manage your chats, follow your
-        favorite creators, and keep your community close.
-    </p>
-
-    <div class="platforms">
-        TWITCH • KICK • YOUTUBE • TIKTOK LIVE
-    </div>
-
-    <a class="button" href="#features">Discover Warden Chat</a>
-</section>
-
-<section class="features" id="features">
-    <h2>Built for your community</h2>
-
-    <div class="feature-grid">
-
-        <div class="feature">
-            <h3>Universal Chat</h3>
-            <p>
-                Bring conversations from supported streaming
-                platforms into one unified interface.
-            </p>
+        <div class="eyebrow">
+            <span class="status-dot"></span>
+            The streaming hub is taking shape
         </div>
 
-        <div class="feature">
-            <h3>Streamer Tools</h3>
-            <p>
-                Keep important channel tools and moderation
-                features close at hand.
-            </p>
+        <h1>
+            Your streams.<br>
+            <span class="gradient">One place.</span>
+        </h1>
+
+        <p class="hero-description">
+            A unified desktop streaming experience designed
+            for streamers, moderators, and the communities
+            that bring streams to life.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#features" class="button button-primary">
+                Explore Warden Chat
+            </a>
+
+            <a href="#about" class="button button-secondary">
+                Discover the project
+            </a>
         </div>
 
-        <div class="feature">
-            <h3>Your Experience</h3>
-            <p>
-                Customize your workspace with themes,
-                layouts, and personal settings.
-            </p>
+        <div class="platform-list">
+            TWITCH &nbsp; • &nbsp; KICK &nbsp; • &nbsp;
+            YOUTUBE &nbsp; • &nbsp; TIKTOK LIVE
         </div>
 
     </div>
 </section>
+
+<section class="preview-section">
+    <div class="container">
+        <div class="preview">
+            <div class="preview-inner">
+
+                <div class="preview-bar">
+                    <div class="window-dot"></div>
+                    <div class="window-dot"></div>
+                    <div class="window-dot"></div>
+                    <span class="preview-title">WARDEN CHAT • DESKTOP EXPERIENCE</span>
+                </div>
+
+                <div class="preview-body">
+
+                    <div class="preview-sidebar">
+                        <div class="sidebar-icon">W</div>
+                        <div class="sidebar-icon">◈</div>
+                        <div class="sidebar-icon">▤</div>
+                        <div class="sidebar-icon">⚙</div>
+                    </div>
+
+                    <div class="preview-main">
+                        <div class="preview-heading">
+                            UNIVERSAL STREAMING WORKSPACE
+                        </div>
+
+                        <div class="preview-grid">
+
+                            <div class="preview-tile">
+                                <strong>TWITCH</strong>
+                                <span>Streaming workspace</span>
+                            </div>
+
+                            <div class="preview-tile">
+                                <strong>KICK</strong>
+                                <span>Streaming workspace</span>
+                            </div>
+
+                            <div class="preview-tile">
+                                <strong>YOUTUBE</strong>
+                                <span>Streaming workspace</span>
+                            </div>
+
+                            <div class="preview-tile">
+                                <strong>TIKTOK LIVE</strong>
+                                <span>Streaming workspace</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content-section features-section" id="features">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">THE WARDEN EXPERIENCE</div>
+            <h2>More control.<br><span class="gradient">Less switching.</span></h2>
+            <p>
+                Warden Chat is being developed around the
+                tools and workflows that make streaming
+                communities easier to manage.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <div class="feature-icon">◈</div>
+                <h3>Universal Chat</h3>
+                <p>
+                    A unified workspace designed to bring
+                    supported streaming conversations together.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">▣</div>
+                <h3>Multi-Stream Workspace</h3>
+                <p>
+                    Keep your favorite streaming channels
+                    close with a customizable video layout.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">◆</div>
+                <h3>Moderation Tools</h3>
+                <p>
+                    Keep important moderation workflows
+                    and channel management tools within reach.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Custom Themes</h3>
+                <p>
+                    Make your workspace yours with
+                    customizable colors and visual styles.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">◎</div>
+                <h3>Streamer Focused</h3>
+                <p>
+                    Designed with streamers and moderators
+                    in mind, not as another automated chat bot.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">⌘</div>
+                <h3>Local Desktop Experience</h3>
+                <p>
+                    A Windows desktop application with
+                    locally managed settings and preferences.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="content-section platform-section" id="platforms">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">CONNECTED COMMUNITIES</div>
+            <h2>Your streaming world,<br><span class="gradient">brought closer.</span></h2>
+            <p>
+                Warden Chat is being built with a
+                multi-platform streaming experience in mind.
+            </p>
+        </div>
+
+        <div class="platform-grid">
+            <div class="platform-card">
+                <strong>Twitch</strong>
+                <span>Primary integration focus</span>
+            </div>
+
+            <div class="platform-card">
+                <strong>Kick</strong>
+                <span>Planned platform support</span>
+            </div>
+
+            <div class="platform-card">
+                <strong>YouTube</strong>
+                <span>Video workspace</span>
+            </div>
+
+            <div class="platform-card">
+                <strong>TikTok LIVE</strong>
+                <span>Video workspace</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="content-section" id="about">
+    <div class="container">
+        <div class="development">
+
+            <div class="eyebrow">IN DEVELOPMENT</div>
+
+            <h2>Built with the community in mind.</h2>
+
+            <p>
+                Warden Chat is an independently developed
+                desktop application. Its features and
+                integrations are being built and tested
+                one step at a time.
+            </p>
+
+            <a href="https://github.com/WardenChat"
+               class="button button-primary">
+                Follow development on GitHub
+            </a>
+
+        </div>
+    </div>
+</section>
+
+</main>
 
 <footer>
-    © 2026 Warden Chat. All rights reserved.
+    <div class="container footer-inner">
+        <div>
+            <strong>WARDEN CHAT</strong>
+            &nbsp; • &nbsp; Your streams. One place.
+        </div>
+
+        <div>
+            © 2026 Warden Chat. Independently developed.
+        </div>
+    </div>
 </footer>
 
 </body>
