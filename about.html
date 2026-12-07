@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +7,7 @@
   <meta name="description" content="Meet Lan, aka GlazeDonut, the independent developer behind Warden Chat.">
   <meta name="theme-color" content="#100e1b">
   <title>About Lan — Warden Chat</title>
+
   <style>
     :root {
       --bg: #100e1b;
@@ -19,99 +20,259 @@
       --pink: #f472b6;
       --max: 920px;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      margin: 0; color: var(--text); background:
-      radial-gradient(ellipse at 80% 5%, rgba(165,138,232,.15), transparent 35%),
-      var(--bg);
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 80% 5%, rgba(165,138,232,.15), transparent 35%),
+        var(--bg);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.7;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
-    header { border-bottom: 1px solid var(--border); background: rgba(16,14,27,.85); }
-    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .08em; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(16,14,27,.85);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 850;
+      letter-spacing: .08em;
+    }
+
     .mark {
-      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
-      color: #171326; font-size: 21px; font-weight: 950;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #171326;
+      font-size: 21px;
+      font-weight: 950;
       background: linear-gradient(145deg, #d5c5ff, var(--accent), var(--pink));
     }
-    .brand small { display: block; color: var(--muted); font-size: 9px; letter-spacing: .2em; }
-    .back { color: #d6c5ff; font-size: 14px; font-weight: 700; }
-    main { padding: 76px 0 90px; }
-    .eyebrow { color: #d6c5ff; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    h1 { margin: 14px 0; font-size: clamp(43px, 7vw, 68px); line-height: 1.04; letter-spacing: -.055em; }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .2em;
+    }
+
+    .back {
+      color: #d6c5ff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    main {
+      padding: 76px 0 90px;
+    }
+
+    .eyebrow {
+      color: #d6c5ff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0;
+      font-size: clamp(43px, 7vw, 68px);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+    }
+
     .gradient {
       color: var(--accent);
       background: linear-gradient(100deg, #d8caff, var(--accent), var(--pink));
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .intro { max-width: 700px; color: var(--muted); font-size: 18px; }
+
+    .intro {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
     .profile-card {
-      display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center;
-      margin: 42px 0 52px; padding: 25px;
-      border: 1px solid var(--border); border-radius: 22px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      align-items: center;
+      margin: 42px 0 52px;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
       background: linear-gradient(120deg, #211a35, var(--surface));
     }
+
     .profile-art {
-      min-height: 170px; display: grid; place-items: center; border-radius: 16px;
+      min-height: 170px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
       background: radial-gradient(circle, rgba(165,138,232,.24), transparent 65%), #141120;
-      color: #d7c7ff; font-size: 65px; font-weight: 950; letter-spacing: -.1em;
+      color: #d7c7ff;
+      font-size: 65px;
+      font-weight: 950;
+      letter-spacing: -.1em;
     }
-    .profile-card h2 { margin: 0 0 5px; font-size: 25px; }
-    .profile-card p { margin: 0; color: var(--muted); }
-    article { padding: 28px 0; border-bottom: 1px solid var(--border); }
-    article h2 { margin: 0 0 12px; font-size: 26px; letter-spacing: -.03em; }
-    article p { max-width: 760px; color: var(--muted); }
+
+    .profile-card h2 {
+      margin: 0 0 5px;
+      font-size: 25px;
+    }
+
+    .profile-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    article {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    article h2 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      letter-spacing: -.03em;
+    }
+
+    article p {
+      max-width: 760px;
+      color: var(--muted);
+    }
+
     .quote {
-      margin: 42px 0; padding: 28px;
-      border-left: 3px solid var(--pink); border-radius: 0 15px 15px 0;
-      background: rgba(165,138,232,.08); color: #e6dcfa; font-size: 20px;
+      margin: 42px 0;
+      padding: 28px;
+      border-left: 3px solid var(--pink);
+      border-radius: 0 15px 15px 0;
+      background: rgba(165,138,232,.08);
+      color: #e6dcfa;
+      font-size: 20px;
     }
+
     .closing {
-      margin-top: 48px; padding: 35px; text-align: center;
-      border: 1px solid var(--border); border-radius: 22px;
+      margin-top: 48px;
+      padding: 35px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 22px;
       background: radial-gradient(ellipse at 50% 0%, rgba(165,138,232,.17), transparent 70%), var(--surface);
     }
-    .closing h2 { margin: 0 0 12px; font-size: 29px; }
-    .closing p { color: var(--muted); }
+
+    .closing h2 {
+      margin: 0 0 12px;
+      font-size: 29px;
+    }
+
+    .closing p {
+      color: var(--muted);
+    }
+
     .button {
-      display: inline-block; margin-top: 12px; padding: 11px 19px; border-radius: 999px;
-      color: #171326; background: linear-gradient(120deg, #c8b5ff, var(--accent));
-      font-size: 14px; font-weight: 800;
-    
-      footer {
-        width: 100%;
-        text-align: center;
+      display: inline-block;
+      margin-top: 12px;
+      padding: 11px 19px;
+      border-radius: 999px;
+      color: #171326;
+      background: linear-gradient(120deg, #c8b5ff, var(--accent));
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* Centered footer */
+    footer {
+      width: 100%;
+      margin: 0;
+      padding: 20px 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .footer-inner {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .profile-card {
+        grid-template-columns: 1fr;
       }
-      
-      .footer-inner {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        box-sizing: border-box;
-        padding: 20px 16px;
-        margin: 0 auto;
+
+      .profile-art {
+        min-height: 130px;
       }
+
+      main {
+        padding: 48px 0 60px;
+      }
+
+      .closing {
+        padding: 25px 18px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header>
     <nav class="wrap">
       <a class="brand" href="index.html">
         <span class="mark">W</span>
         <span>WARDEN CHAT<small>STREAMING WORKSPACE</small></span>
       </a>
+
       <a class="back" href="index.html">← Back to Home</a>
     </nav>
   </header>
 
   <main class="wrap">
+
     <span class="eyebrow">The person behind Warden Chat</span>
-    <h1>Hey, I'm Lan.<br><span class="gradient">Aka GlazeDonut.</span></h1>
+
+    <h1>
+      Hey, I'm Lan.<br>
+      <span class="gradient">Aka GlazeDonut.</span>
+    </h1>
+
     <p class="intro">
       Gaming has always been a big part of my life. What started as a passion
       for games and streaming communities eventually grew into a passion for
@@ -120,6 +281,7 @@
 
     <div class="profile-card">
       <div class="profile-art" aria-hidden="true">GD.</div>
+
       <div>
         <span class="eyebrow">Creator · Developer</span>
         <h2>Lan — GlazeDonut</h2>
@@ -129,6 +291,7 @@
 
     <article>
       <h2>Where the idea began</h2>
+
       <p>
         Warden Chat started during an unexpected setback. When my graphics
         card went out of commission, I found myself needing a different way
@@ -137,6 +300,7 @@
         creating an application that could help streamers and moderators
         manage their communities.
       </p>
+
       <p>
         What began as an idea became a project I could learn from, experiment
         with, and continue building into something meaningful.
@@ -145,6 +309,7 @@
 
     <article>
       <h2>From the first version to a bigger vision</h2>
+
       <p>
         The initial version of Warden Chat was developed using JavaScript.
         It was an important first step because it helped turn the idea into
@@ -152,6 +317,7 @@
         more flexibility, control, and room to build the desktop experience
         I had imagined.
       </p>
+
       <p>
         That's when I made the decision to move development over to C#.
         It meant taking on new challenges and reworking parts of the project,
@@ -162,10 +328,12 @@
 
     <article>
       <h2>What I want Warden Chat to be</h2>
+
       <p>
         I believe the tools streamers and moderators use should make their
         lives easier, not give them another complicated thing to manage.
       </p>
+
       <p>
         My goal is to bring useful streaming and moderation tools together
         in one organized desktop workspace, while keeping the experience
@@ -177,11 +345,13 @@
 
     <article>
       <h2>Built with passion, one step at a time</h2>
+
       <p>
         Warden Chat is an independent project built through experimentation,
         learning, setbacks, and determination. It's still growing, and
         there's a lot more I hope to accomplish.
       </p>
+
       <p>
         To everyone who follows development, shares feedback, supports the
         project, or simply stops by to see what I'm creating: thank you.
@@ -199,18 +369,19 @@
       <p>I'm Lan, aka GlazeDonut, and this is Warden Chat. Welcome aboard! 💜</p>
       <a class="button" href="index.html">Explore Warden Chat</a>
     </div>
+
   </main>
 
   <footer>
-  <div class="footer-inner">
-    © <span id="year"></span> Warden Chat · Built independently by GlazeDonut.
-  </div>
-</footer>
+    <div class="footer-inner">
+      ©<span id="year"></span>&nbsp;Warden Chat · Built independently by GlazeDonut.
+    </div>
+  </footer>
 
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>
+```
