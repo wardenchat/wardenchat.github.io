@@ -219,26 +219,21 @@
       .story-panel { padding: 22px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-
-            
-      .footer-inner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        gap: 12px;
-      }
-      
-      .footer-links {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
-      }
-
+    
+    footer {
+      width: 100%;
+      text-align: center;
+    }
+    
+    .footer-inner {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-sizing: border-box;
+      padding: 20px 16px;
+      margin: 0 auto;
     }
   </style>
 </head>
@@ -373,16 +368,15 @@
       </div>
     </section>
   </main>
-  
 <footer>
-  <div class="wrap footer-inner">
-    <div>© <span id="year"></span> Warden Chat · Independently built by GlazeDonut.</div>
+  <div class="footer-inner">
+    © <span id="year"></span> Warden Chat · Independently built by GlazeDonut.
   </div>
 </footer>
-
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+
 
 </body>
 </html>
