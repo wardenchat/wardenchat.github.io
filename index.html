@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warden Chat</title>
+    <meta name="description" content="Warden Chat — Your streaming community, unified.">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #100E1B;
+            color: #F4F0FF;
+        }
+
+        header {
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #302943;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #A58AE8;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            margin: 0 0 20px;
+        }
+
+        .hero h1 span {
+            color: #A58AE8;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #B9B1CC;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .platforms {
+            margin-top: 28px;
+            color: #D2C8E8;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .button {
+            margin-top: 35px;
+            padding: 15px 30px;
+            border-radius: 9px;
+            background: #A58AE8;
+            color: #100E1B;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .features {
+            padding: 65px 8%;
+            background: #171326;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 32px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .feature {
+            padding: 25px;
+            background: #1C1830;
+            border: 1px solid #302943;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .feature h3 {
+            color: #A58AE8;
+        }
+
+        .feature p {
+            color: #B9B1CC;
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: #8E849F;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">WARDEN CHAT</div>
+</header>
+
+<section class="hero">
+    <h1>Your streams.<br><span>One place.</span></h1>
+
+    <p>
+        Warden Chat brings your streaming communities together
+        in one desktop experience. Manage your chats, follow your
+        favorite creators, and keep your community close.
+    </p>
+
+    <div class="platforms">
+        TWITCH • KICK • YOUTUBE • TIKTOK LIVE
+    </div>
+
+    <a class="button" href="#features">Discover Warden Chat</a>
+</section>
+
+<section class="features" id="features">
+    <h2>Built for your community</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <h3>Universal Chat</h3>
+            <p>
+                Bring conversations from supported streaming
+                platforms into one unified interface.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>Streamer Tools</h3>
+            <p>
+                Keep important channel tools and moderation
+                features close at hand.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>Your Experience</h3>
+            <p>
+                Customize your workspace with themes,
+                layouts, and personal settings.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Warden Chat. All rights reserved.
+</footer>
+
+</body>
+</html>
