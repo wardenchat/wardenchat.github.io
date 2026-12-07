@@ -86,7 +86,23 @@
       .wrap { width: min(100% - 28px, var(--max)); }
       main { padding-top: 55px; }
       .profile-card { grid-template-columns: 1fr; }
-      .profile-art { min-height: 125px; }
+      .profile-art { min-height: 125px; }      
+      .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
     }
   </style>
 </head>
@@ -193,11 +209,15 @@
     </div>
   </main>
 
-  <footer>
-    <div class="wrap">© <span id="year"></span> Warden Chat · Independently built by  GlazeDonut.</div>
-  </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+<footer>
+  <div class="wrap footer-inner">
+    <div>© <span id="year"></span> Warden Chat · Independently built by GlazeDonut.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
   </script>
 </body>
 </html>
