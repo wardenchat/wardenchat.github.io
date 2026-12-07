@@ -221,6 +221,24 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+
+            
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+      }
+      
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+      }
+
     }
   </style>
 </head>
@@ -355,15 +373,16 @@
       </div>
     </section>
   </main>
+  
+<footer>
+  <div class="wrap footer-inner">
+    <div>© <span id="year"></span> Warden Chat · Independently built by GlazeDonut.</div>
+  </div>
+</footer>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <div>© <span id="year"></span> Warden Chat · Built independently by GlazeDonut.</div>
-      <div class="footer-links"><a href="about.html">About Me</a><a href="https://github.com/WardenChat" target="_blank" rel="noopener">GitHub</a></div>
-    </div>
-  </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
