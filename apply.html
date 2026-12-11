@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100e1b">
+  <meta name="description" content="Apply to join the Warden Chat private alpha.">
+  <title>Private Alpha Application — Warden Chat</title>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100e1b;
+      --surface: #171326;
+      --surface2: #1c1830;
+      --surface3: #252039;
+      --border: rgba(197,177,255,.16);
+      --text: #f5f0ff;
+      --muted: #aaa2bd;
+      --accent: #a58ae8;
+      --pink: #f472b6;
+      --green: #8bd9b2;
+      --danger: #ff8585;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 35px 16px;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(165,138,232,.14), transparent 38%),
+        radial-gradient(ellipse at 5% 50%, rgba(244,114,182,.07), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(760px, 100%); margin: auto; }
+
+    header { text-align: center; margin-bottom: 30px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      letter-spacing: .1em;
+      font-size: 15px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      color: #171326;
+      font-size: 22px;
+      background: linear-gradient(145deg, #d5c5ff, var(--accent), var(--pink));
+    }
+
+    h1 {
+      margin: 25px 0 8px;
+      font-size: clamp(32px, 6vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #d8caff, var(--accent), var(--pink));
+      color: transparent;
+      background-clip: text;
+    }
+
+    .intro {
+      max-width: 590px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .panel {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(23,19,38,.94);
+      box-shadow: 0 25px 70px rgba(0,0,0,.28);
+    }
+
+    .section-title {
+      margin: 0 0 17px;
+      font-size: 19px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #e5dcf7;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      background: #141120;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(165,138,232,.12);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .field { margin-bottom: 17px; }
+
+    .hint {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .role-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .role-option {
+      padding: 13px 9px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #141120;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .role-option:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(165,138,232,.12);
+    }
+
+    .role-option input {
+      width: auto;
+      margin: 0 5px 0 0;
+      accent-color: var(--accent);
+    }
+
+    .account {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr auto;
+      gap: 9px;
+      align-items: end;
+      margin-bottom: 12px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #141120;
+    }
+
+    .account label { font-size: 11px; }
+
+    .remove {
+      padding: 10px 12px;
+      border: 1px solid rgba(255,133,133,.3);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--danger);
+      cursor: pointer;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .secondary, .primary {
+      padding: 11px 17px;
+      border-radius: 999px;
+      font-weight: 750;
+    }
+
+    .secondary {
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .primary {
+      width: 100%;
+      border: 0;
+      background: linear-gradient(120deg, #c8b5ff, var(--accent));
+      color: #171326;
+    }
+
+    button:disabled { opacity: .55; cursor: not-allowed; }
+
+    .turnstile-area {
+      display: flex;
+      justify-content: center;
+      margin: 18px 0;
+      min-height: 65px;
+    }
+
+    .message {
+      display: none;
+      margin: 16px 0;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface2);
+      font-size: 13px;
+    }
+
+    .message.error { display: block; border-color: rgba(255,133,133,.4); color: #ffaaaa; }
+    .message.success { display: block; border-color: rgba(139,217,178,.4); color: var(--green); }
+
+    .verification { display: none; }
+
+    .verification input {
+      max-width: 240px;
+      text-align: center;
+      font-size: 23px;
+      letter-spacing: .25em;
+    }
+
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .panel { padding: 20px; }
+      .account { grid-template-columns: 1fr 1fr; }
+      .role-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-mark">W</span>
+        <span>WARDEN CHAT</span>
+      </a>
+
+      <h1>Private Alpha <span class="gradient">Application</span></h1>
+
+      <p class="intro">
+        Help shape the future of Warden Chat. We're welcoming streamers
+        and moderators who want to help test the application and provide feedback.
+      </p>
+    </header>
+
+    <main class="panel">
+      <form id="applicationForm">
+
+        <div class="section">
+          <h2 class="section-title">Your information</h2>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" required maxlength="254"
+                   autocomplete="email" placeholder="you@example.com">
+            <div class="hint">We'll send a verification code to this address.</div>
+          </div>
+
+          <div class="field">
+            <label>Which best describes you?</label>
+            <div class="role-options">
+              <label class="role-option">
+                <input type="radio" name="role" value="Streamer" required>
+                Streamer
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="Moderator">
+                Moderator
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="Both">
+                Both
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Your platform accounts</h2>
+          <p class="hint">
+            Add the accounts you stream on or moderate. You can add multiple accounts.
+          </p>
+
+          <div id="accounts"></div>
+
+          <button type="button" class="secondary" id="addAccount">
+            + Add platform account
+          </button>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Anything else?</h2>
+          <div class="field">
+            <label for="additionalInfo">Additional information (optional)</label>
+            <textarea id="additionalInfo" maxlength="2000"
+              placeholder="Tell us a little about yourself or why you'd like to join the alpha..."></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Security verification</h2>
+          <p class="hint">Please complete the security check before submitting.</p>
+
+          <div class="turnstile-area">
+            <div class="cf-turnstile"
+                 data-sitekey="0x4AAAAAAGqEdSWatkP-mig9"
+                 data-callback="onTurnstileSuccess"
+                 data-expired-callback="onTurnstileExpired"
+                 data-error-callback="onTurnstileError">
+            </div>
+          </div>
+        </div>
+
+        <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+        <button class="primary" id="submitButton" type="submit">
+          Submit application
+        </button>
+      </form>
+
+      <div id="verificationPanel" class="verification">
+        <h2 class="section-title">Verify your email</h2>
+        <p class="hint">
+          Your application has been saved. Enter the six-digit verification
+          code we emailed you to finish submitting it for review.
+        </p>
+
+        <div class="field">
+          <label for="verificationCode">Verification code</label>
+          <input id="verificationCode" inputmode="numeric"
+                 autocomplete="one-time-code" maxlength="6"
+                 placeholder="000000">
+        </div>
+
+        <button class="primary" id="verifyButton" type="button">
+          Verify email
+        </button>
+
+        <p class="hint" style="margin-top:15px">
+          Didn't receive your code? You can request another one.
+        </p>
+
+        <button class="secondary" id="resendButton" type="button">
+          Resend verification email
+        </button>
+      </div>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Warden Chat · Independently built by GlazeDonut.
+      <br><a href="index.html">Return to homepage</a>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = "https://wardenchat-registration.atomicninjav4.workers.dev";
+
+    let turnstileToken = "";
+    let currentApplicationId = "";
+
+    const form = document.getElementById("applicationForm");
+    const accountsContainer = document.getElementById("accounts");
+    const messageBox = document.getElementById("formMessage");
+    const submitButton = document.getElementById("submitButton");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function showMessage(message, type) {
+      messageBox.textContent = message;
+      messageBox.className = "message " + type;
+    }
+
+    function clearMessage() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    window.onTurnstileSuccess = function(token) {
+      turnstileToken = token;
+    };
+
+    window.onTurnstileExpired = function() {
+      turnstileToken = "";
+    };
+
+    window.onTurnstileError = function() {
+      turnstileToken = "";
+      showMessage("The security check encountered a problem. Please try again.", "error");
+    };
+
+    function addAccount() {
+      if (accountsContainer.children.length >= 12) {
+        showMessage("You can add up to 12 platform accounts.", "error");
+        return;
+      }
+
+      const row = document.createElement("div");
+      row.className = "account";
+
+      row.innerHTML = `
+        <div>
+          <label>Platform</label>
+          <select class="platform" required>
+            <option value="">Choose...</option>
+            <option value="Twitch">Twitch</option>
+            <option value="Kick">Kick</option>
+            <option value="YouTube">YouTube</option>
+            <option value="TikTok LIVE">TikTok LIVE</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Username</label>
+          <input class="username" required maxlength="100"
+                 placeholder="Your username">
+        </div>
+
+        <div>
+          <label>Relationship</label>
+          <select class="relationship" required>
+            <option value="owned">My channel</option>
+            <option value="moderates">I moderate it</option>
+          </select>
+        </div>
+
+        <button type="button" class="remove" aria-label="Remove account">×</button>
+      `;
+
+      row.querySelector(".remove").addEventListener("click", () => {
+        row.remove();
+      });
+
+      accountsContainer.appendChild(row);
+    }
+
+    document.getElementById("addAccount").addEventListener("click", addAccount);
+
+    addAccount();
+
+    function collectAccounts() {
+      return [...accountsContainer.querySelectorAll(".account")].map(row => ({
+        platform: row.querySelector(".platform").value,
+        username: row.querySelector(".username").value.trim(),
+        relationship: row.querySelector(".relationship").value
+      }));
+    }
+
+    async function postJson(path, data) {
+      const response = await fetch(API_BASE + path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      let result;
+
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("The registration service returned an unexpected response.");
+      }
+
+      if (!response.ok) {
+        throw new Error(result.error || result.message || "The request could not be completed.");
+      }
+
+      return result;
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      clearMessage();
+
+      if (!form.reportValidity()) return;
+
+      if (!turnstileToken) {
+        showMessage("Please complete the security check first.", "error");
+        return;
+      }
+
+      const accounts = collectAccounts();
+
+      if (accounts.length < 1 || accounts.some(a => !a.platform || !a.username)) {
+        showMessage("Please complete every platform account entry.", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+
+      try {
+        const result = await postJson("/api/alpha/applications", {
+          email: document.getElementById("email").value.trim(),
+          requestedRole: document.querySelector('input[name="role"]:checked').value,
+          accounts,
+          additionalInfo: document.getElementById("additionalInfo").value.trim(),
+          turnstileToken
+        });
+
+        currentApplicationId = result.applicationId;
+
+        form.style.display = "none";
+        document.getElementById("verificationPanel").style.display = "block";
+
+        showMessage(
+          result.message || "Application saved. Check your email for your verification code.",
+          "success"
+        );
+
+      } catch (error) {
+        showMessage(error.message, "error");
+        turnstileToken = "";
+
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit application";
+      }
+    });
+
+    document.getElementById("verifyButton").addEventListener("click", async () => {
+      const code = document.getElementById("verificationCode").value.trim();
+
+      if (!/^\d{6}$/.test(code)) {
+        showMessage("Please enter the six-digit code from your email.", "error");
+        return;
+      }
+
+      const button = document.getElementById("verifyButton");
+      button.disabled = true;
+      button.textContent = "Verifying...";
+
+      try {
+        const result = await postJson("/api/alpha/verify", {
+          applicationId: currentApplicationId,
+          code
+        });
+
+        document.getElementById("verificationPanel").innerHTML = `
+          <h2 class="section-title">Email verified!</h2>
+          <p>Your application has been submitted for review.</p>
+          <p class="hint">You'll receive another email if your application is approved.</p>
+          <a class="secondary" href="index.html">Return to homepage</a>
+        `;
+
+        showMessage(result.message || "Email verified. Your application is awaiting review.", "success");
+
+      } catch (error) {
+        showMessage(error.message, "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Verify email";
+      }
+    });
+
+    document.getElementById("resendButton").addEventListener("click", async () => {
+      const button = document.getElementById("resendButton");
+      button.disabled = true;
+      button.textContent = "Sending...";
+
+      try {
+        const result = await postJson("/api/alpha/resend-verification", {
+          applicationId: currentApplicationId
+        });
+
+        showMessage(result.message || "A new verification email has been requested.", "success");
+
+      } catch (error) {
+        showMessage(error.message, "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Resend verification email";
+      }
+    });
+  </script>
+</body>
+</html>
