@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Redirect the legacy GitHub Pages hostname to the official WardenChat domain. -->
+  <script>
+    (function () {
+      if (window.location.hostname === "wardenchat.github.io") {
+        window.location.replace(
+          "https://wardenchat.vip" +
+          window.location.pathname +
+          window.location.search +
+          window.location.hash
+        );
+      }
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Warden Chat brings streaming and community tools together in one organized desktop workspace.">
@@ -255,7 +268,8 @@
         <a href="#features">Features</a>
         <a href="#platforms">Platforms</a>
         <a href="about.html">About Me</a>
-        <a class="nav-cta" href="roadmap.html">Roadmap</a>
+        <a href="https://github.com/WardenChat" target="_blank" rel="noopener">Follow Development</a>
+        <a class="nav-cta" href="apply.html">Private Alpha</a>
       </nav>
     </div>
   </header>
